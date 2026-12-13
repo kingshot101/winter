@@ -1,0 +1,2437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>凛冬余烬 — 纯文字末日寒冬生存</title>
+  <style>
+    :root {
+      --bg-deep: #0b0f14;
+      --bg-panel: #121821;
+      --bg-card: #17202c;
+      --bg-hover: #1e2a3a;
+      --border: #263344;
+      --border-bright: #374a63;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --frost: #7dd3fc;
+      --frost-bg: rgba(125, 211, 252, 0.1);
+      --ember: #f59e0b;
+      --ember-bg: rgba(245, 158, 11, 0.12);
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.12);
+      --good: #4ade80;
+      --good-bg: rgba(74, 222, 128, 0.1);
+      --purple: #c084fc;
+      --radius: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Inter", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+    }
+
+    .brand-tag {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--frost-bg);
+      color: var(--frost);
+      border: 1px solid rgba(125, 211, 252, 0.25);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--bg-hover);
+      border-color: var(--border-bright);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: rgba(245, 158, 11, 0.26);
+      border-color: var(--ember);
+    }
+
+    .btn-frost {
+      background: var(--frost-bg);
+      border-color: rgba(125, 211, 252, 0.35);
+      color: var(--frost);
+    }
+
+    .btn-frost:hover:not(:disabled) {
+      background: rgba(125, 211, 252, 0.2);
+      border-color: var(--frost);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      border-color: rgba(248, 113, 113, 0.35);
+      color: var(--danger);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(248, 113, 113, 0.22);
+      border-color: var(--danger);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1160px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 16px;
+      flex: 1;
+    }
+
+    @media (max-width: 860px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .panel-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .env-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .env-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .env-label {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+
+    .env-val {
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .status-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+    }
+
+    .badge.warn {
+      background: var(--danger-bg);
+      border-color: rgba(248, 113, 113, 0.4);
+      color: var(--danger);
+    }
+
+    .badge.ok {
+      background: var(--good-bg);
+      border-color: rgba(74, 222, 128, 0.35);
+      color: var(--good);
+    }
+
+    .badge.ember {
+      background: var(--ember-bg);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: var(--ember);
+    }
+
+    /* Vitals */
+    .vital-item {
+      margin-bottom: 10px;
+    }
+
+    .vital-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .vital-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.83rem;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      height: 8px;
+      background: #090d12;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Inventory */
+    .inv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .inv-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .inv-name {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .inv-qty {
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .gear-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .gear-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 8px;
+      background: var(--bg-card);
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    /* Right Workspace: Log + Actions */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .log-panel {
+      display: flex;
+      flex-direction: column;
+      height: 360px;
+    }
+
+    @media (max-width: 860px) {
+      .log-panel {
+        height: 300px;
+      }
+    }
+
+    .log-stream {
+      flex: 1;
+      overflow-y: auto;
+      background: #090d12;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .log-entry {
+      padding-left: 10px;
+      border-left: 2px solid var(--border-bright);
+      color: var(--text-main);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .log-entry .log-time {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-dim);
+      margin-right: 6px;
+    }
+
+    .log-entry.warn {
+      border-left-color: var(--ember);
+      color: #fde68a;
+    }
+
+    .log-entry.danger {
+      border-left-color: var(--danger);
+      color: #fecaca;
+    }
+
+    .log-entry.good {
+      border-left-color: var(--good);
+      color: #bbf7d0;
+    }
+
+    .log-entry.story {
+      border-left-color: var(--frost);
+      color: #bae6fd;
+      background: rgba(125, 211, 252, 0.05);
+      padding: 6px 10px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Event Choice Box */
+    .event-box {
+      background: linear-gradient(180deg, rgba(125, 211, 252, 0.08), rgba(18, 24, 33, 0.95));
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .event-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--frost);
+      margin-bottom: 6px;
+    }
+
+    .event-desc {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .event-choices {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .event-choices button {
+      justify-content: flex-start;
+      text-align: left;
+      padding: 10px 12px;
+      white-space: normal;
+    }
+
+    /* Action Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      font-size: 0.88rem;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-card);
+      border-color: var(--border-bright);
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .action-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .action-card h3 {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .action-card p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .action-cost {
+      font-size: 0.75rem;
+      color: var(--frost);
+      font-family: var(--font-mono);
+    }
+
+    /* Modals & Toasts */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 12, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-bright);
+      border-radius: 12px;
+      max-width: 520px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal h2 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .modal textarea {
+      width: 100%;
+      height: 150px;
+      background: #090d12;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      resize: vertical;
+      margin-bottom: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-bright);
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .save-status {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    .ending-banner {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(125, 211, 252, 0.12));
+      border: 1px solid var(--ember);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .ending-banner h2 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .ending-banner p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>凛冬余烬</h1>
+        <span class="brand-tag">纯文字末日生存</span>
+        <span class="save-status" id="saveStatus">本地自动存档</span>
+      </div>
+      <div class="top-actions">
+        <button id="btnExportTxt" class="btn-frost">导出 TXT 存档</button>
+        <button id="btnImportTxt">导入 TXT 存档</button>
+        <button id="btnSoundToggle">音效: 关</button>
+        <button id="btnNewGame" class="btn-danger">重新开始</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Left Sidebar: Environment, Vitals, Inventory -->
+    <aside class="sidebar">
+      <section class="panel">
+        <div class="panel-title">
+          <span id="envPanelTitle">寒冬倒计时</span>
+          <span id="dayPhaseText" style="color: var(--frost); font-weight: 600;">距极寒 48 小时</span>
+        </div>
+        <div class="env-grid">
+          <div class="env-box">
+            <div class="env-label">当前天气</div>
+            <div class="env-val" id="weatherText">暴雪预警</div>
+          </div>
+          <div class="env-box">
+            <div class="env-label">室外 / 室内气温</div>
+            <div class="env-val" id="tempText">-2°C / 14°C</div>
+          </div>
+          <div class="env-box">
+            <div class="env-label" id="fireLabel">营火余烬</div>
+            <div class="env-val" id="fireText" style="color: var(--ember);">待命</div>
+          </div>
+          <div class="env-box">
+            <div class="env-label" id="fourthLabel">现金积蓄</div>
+            <div class="env-val" id="radioText">¥1800</div>
+          </div>
+        </div>
+        <div class="status-badges" id="statusBadges"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title"><span>生存状态</span></div>
+        <div id="vitalsContainer"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title"><span>物资清单</span></div>
+        <div class="inv-grid" id="inventoryGrid"></div>
+        <div class="gear-list" id="gearList"></div>
+      </section>
+    </aside>
+
+    <!-- Right Workspace: Narrative Log & Actions -->
+    <section class="workspace">
+      <div class="panel log-panel">
+        <div class="panel-title">
+          <span>生存日志</span>
+          <span style="font-size: 0.74rem; color: var(--text-dim);">目标：坚持 30 天或修复无线电求援</span>
+        </div>
+        <div class="log-stream" id="logStream"></div>
+      </div>
+
+      <!-- Ending Banner -->
+      <div class="ending-banner hidden" id="endingBanner">
+        <h2 id="endingTitle"></h2>
+        <p id="endingDesc"></p>
+        <button id="btnRestartAfterEnd" class="btn-primary">开启新的轮回</button>
+      </div>
+
+      <!-- Active Random Event Choice -->
+      <div class="event-box hidden" id="eventBox">
+        <div class="event-title" id="eventTitle"></div>
+        <div class="event-desc" id="eventDesc"></div>
+        <div class="event-choices" id="eventChoices"></div>
+      </div>
+
+      <!-- Character Selection Panel -->
+      <div class="panel hidden" id="charSelectPanel">
+        <div class="panel-title">
+          <span>选择你的幸存者身份</span>
+          <span style="font-size: 0.74rem; color: var(--frost);">不同身份拥有专属初始物资与生存天赋</span>
+        </div>
+        <div class="action-grid" id="charSelectGrid"></div>
+      </div>
+
+      <!-- Action Tabs -->
+      <div class="panel" id="actionPanel">
+        <div class="tabs" id="actionTabs"></div>
+        <div class="action-grid" id="actionGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Hidden file input for TXT import -->
+  <input type="file" id="txtFileInput" accept=".txt,text/plain" class="hidden" />
+
+  <!-- Import / Export Modal -->
+  <div class="modal-backdrop" id="ioModal">
+    <div class="modal">
+      <h2 id="ioModalTitle">导入 / 导出 TXT 存档</h2>
+      <p id="ioModalDesc"></p>
+      <textarea id="ioTextarea" placeholder="在此粘贴 TXT 存档内容..."></textarea>
+      <div class="modal-actions">
+        <button id="btnChooseTxtFile" class="btn-frost">选择本地 .txt 文件</button>
+        <button id="btnCopySaveText">复制存档文本</button>
+        <button id="btnConfirmImport" class="btn-primary">确认导入</button>
+        <button id="btnCloseIoModal">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm New Game Modal -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal">
+      <h2>重新开始生存？</h2>
+      <p>当前未导出的本地进度将被重置。建议先导出 TXT 存档以防丢失。</p>
+      <div class="modal-actions">
+        <button id="btnCancelReset">取消</button>
+        <button id="btnConfirmReset" class="btn-danger">确认重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'winters_ember_save_v1';
+      const SAVE_HEADER = '---WINTER_EMBER_SAVE_V1---';
+      const SAVE_FOOTER = '---END_SAVE---';
+
+      const PHASES = [
+        { id: 'dawn', name: '清晨', tempMod: -3 },
+        { id: 'noon', name: '正午', tempMod: 4 },
+        { id: 'dusk', name: '黄昏', tempMod: -2 },
+        { id: 'night', name: '深夜', tempMod: -9 }
+      ];
+
+      const WEATHERS = [
+        { id: 'clear', name: '晴朗极寒', tempMod: 0, riskMod: 0, weight: 40 },
+        { id: 'snow', name: '凛冽飘雪', tempMod: -4, riskMod: 0.1, weight: 32 },
+        { id: 'blizzard', name: '暴风雪', tempMod: -11, riskMod: 0.35, weight: 18 },
+        { id: 'aurora', name: '极光之夜', tempMod: -3, riskMod: -0.05, weight: 10 }
+      ];
+
+      const ITEM_META = [
+        { key: 'wood', name: '木材' },
+        { key: 'coal', name: '煤炭' },
+        { key: 'food', name: '熟食/罐头' },
+        { key: 'rawMeat', name: '生肉' },
+        { key: 'water', name: '净水' },
+        { key: 'coffee', name: '热饮/可可' },
+        { key: 'scrap', name: '废金属' },
+        { key: 'cloth', name: '布料' },
+        { key: 'heatpack', name: '暖宝宝' },
+        { key: 'herbs', name: '草药' },
+        { key: 'meds', name: '药品' },
+        { key: 'battery', name: '电池' }
+      ];
+
+      const CHARACTERS = [
+        {
+          id: 'lumberjack',
+          name: '陈默 · 林场伐木工',
+          desc: '体格健壮，常年在高寒林区作业。',
+          perk: '初始 ¥1,500 | 自带精钢手斧、木材 +2 | 砍柴额外 +2，外出体力消耗 -4',
+          cash: 1500,
+          apply: (st) => {
+            st.tools.axe = true;
+            st.inv.wood += 2;
+            st.stamina = 100;
+          }
+        },
+        {
+          id: 'nurse',
+          name: '林霜 · 急诊护士',
+          desc: '熟悉急救与草药配伍，面对疫病更加镇定。',
+          perk: '初始 ¥2,000 | 自带药品 +2、草药 +2 | 医疗回血 +15，草药茶 100% 治愈风寒',
+          cash: 2000,
+          apply: (st) => {
+            st.inv.meds += 2;
+            st.inv.herbs += 2;
+          }
+        },
+        {
+          id: 'engineer',
+          name: '周岩 · 无线电技师',
+          desc: '擅长电路维修与结构加固，动手能力极强。',
+          perk: '初始 ¥2,200 | 自带废金属 +3、电池 +2、无线电 20% | 修电台 +10%，加固省料',
+          cash: 2200,
+          apply: (st) => {
+            st.inv.scrap += 3;
+            st.inv.battery += 2;
+            st.radioProgress = 20;
+          }
+        },
+        {
+          id: 'explorer',
+          name: '苏野 · 户外探险者',
+          desc: '精通极地保暖与野外陷阱布置。',
+          perk: '初始 ¥1,800 | 自带防寒服 Lv.2、捕兽夹 | 搜刮 35% 概率额外带回物资',
+          cash: 1800,
+          apply: (st) => {
+            st.coatLevel = 2;
+            st.tools.trap = true;
+          }
+        }
+      ];
+
+      // Optional subtle Web Audio synthesizer
+      let audioCtx = null;
+      let soundEnabled = false;
+
+      function playTone(freq, duration, type = 'sine', vol = 0.04) {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {
+          // Ignore audio errors
+        }
+      }
+
+      function createInitialState() {
+        return {
+          version: 3,
+          stage: 'char_select',
+          characterId: null,
+          prepHoursLeft: 48,
+          cash: 1800,
+          prepHomeSearched: false,
+          prepMilestones: {
+            h36: false,
+            h24: false,
+            h12: false
+          },
+          day: 1,
+          phaseIndex: 0,
+          weatherId: 'clear',
+          hp: 95,
+          warmth: 85,
+          hunger: 85,
+          stamina: 95,
+          sanity: 90,
+          fireFuel: 50,
+          shelterLevel: 1,
+          coatLevel: 1,
+          radioProgress: 0,
+          tools: {
+            axe: false,
+            trap: false
+          },
+          status: {
+            frostbite: false,
+            sick: false
+          },
+          inv: {
+            wood: 1,
+            coal: 0,
+            food: 1,
+            rawMeat: 0,
+            water: 1,
+            coffee: 0,
+            scrap: 0,
+            cloth: 1,
+            heatpack: 0,
+            herbs: 0,
+            meds: 0,
+            battery: 0
+          },
+          activeTab: 'prep_market',
+          pendingEvent: null,
+          gameOver: false,
+          ending: null,
+          logs: [
+            {
+              time: '序章',
+              text: '气象局刚刚发布罕见的红色极寒预警：48 小时后，超级寒流将彻底封锁整座城市。请先选择你的幸存者身份，再开始寒冬前的采购与打工整备！',
+              type: 'story'
+            }
+          ]
+        };
+      }
+
+      let state = createInitialState();
+
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, Math.round(val)));
+      }
+
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function pickWeather() {
+        const total = WEATHERS.reduce((s, w) => s + w.weight, 0);
+        let r = Math.random() * total;
+        for (const w of WEATHERS) {
+          r -= w.weight;
+          if (r <= 0) return w.id;
+        }
+        return 'clear';
+      }
+
+      function getCurrentPhase() {
+        return PHASES[state.phaseIndex] || PHASES[0];
+      }
+
+      function getCurrentWeather() {
+        return WEATHERS.find(w => w.id === state.weatherId) || WEATHERS[0];
+      }
+
+      function getTemperatures() {
+        const base = -18 - Math.min(14, Math.floor(state.day * 0.45));
+        const phase = getCurrentPhase();
+        const weather = getCurrentWeather();
+        const ambient = base + phase.tempMod + weather.tempMod;
+        const fireBonus = state.fireFuel > 55 ? 24 : state.fireFuel > 0 ? 15 : 0;
+        const shelterBonus = state.shelterLevel * 4;
+        const indoor = ambient + fireBonus + shelterBonus;
+        return { ambient, indoor };
+      }
+
+      function addLog(text, type = 'normal') {
+        const time = state.stage === 'char_select'
+          ? '序章'
+          : state.stage === 'prep'
+            ? `距极寒 ${state.prepHoursLeft}h`
+            : `第 ${state.day} 天 · ${getCurrentPhase().name}`;
+        state.logs.push({ time, text, type });
+        if (state.logs.length > 140) {
+          state.logs = state.logs.slice(-140);
+        }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function saveLocal() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          const el = document.getElementById('saveStatus');
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, '0');
+          const mm = String(now.getMinutes()).padStart(2, '0');
+          el.textContent = `已本地存档 (${hh}:${mm})`;
+        } catch (e) {
+          document.getElementById('saveStatus').textContent = '本地存储受限，请使用 TXT 导出';
+        }
+      }
+
+      function loadLocal() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return false;
+          const parsed = JSON.parse(raw);
+          if (validateState(parsed)) {
+            state = parsed;
+            return true;
+          }
+        } catch (e) {
+          return false;
+        }
+        return false;
+      }
+
+      function normalizeState(obj) {
+        if (!obj.stage) obj.stage = 'survival';
+        if (typeof obj.characterId === 'undefined') obj.characterId = 'lumberjack';
+        if (typeof obj.prepHoursLeft !== 'number') obj.prepHoursLeft = 0;
+        if (typeof obj.cash !== 'number') obj.cash = 0;
+        if (typeof obj.prepHomeSearched !== 'boolean') obj.prepHomeSearched = true;
+        if (!obj.prepMilestones) obj.prepMilestones = { h36: true, h24: true, h12: true };
+        if (typeof obj.inv.coffee !== 'number') obj.inv.coffee = 0;
+        if (typeof obj.inv.heatpack !== 'number') obj.inv.heatpack = 0;
+        if (typeof obj.inv.battery !== 'number') obj.inv.battery = 0;
+        return obj;
+      }
+
+      function selectCharacter(charId) {
+        const ch = CHARACTERS.find(c => c.id === charId);
+        if (!ch) return;
+        state = createInitialState();
+        state.stage = 'prep';
+        state.characterId = ch.id;
+        state.cash = ch.cash;
+        ch.apply(state);
+        state.logs = [
+          {
+            time: '距极寒 48h',
+            text: `你选择了【${ch.name}】。距离超级寒流封城还有 48 小时，你清点了手头的 ¥${state.cash} 积蓄，准备开始采购物资或打零工筹集资源！`,
+            type: 'story'
+          }
+        ];
+        playTone(440, 0.14, 'triangle', 0.04);
+        saveLocal();
+        render();
+      }
+
+      function validateState(obj) {
+        if (!obj || typeof obj !== 'object') return false;
+        if (typeof obj.day !== 'number' || typeof obj.hp !== 'number') return false;
+        if (!obj.inv || typeof obj.inv.wood !== 'number') return false;
+        if (!Array.isArray(obj.logs)) return false;
+        normalizeState(obj);
+        return true;
+      }
+
+      function getPrepPrice(basePrice) {
+        return state.prepHoursLeft <= 24 ? Math.round(basePrice * 1.3) : basePrice;
+      }
+
+      function enterSurvivalStage() {
+        state.stage = 'survival';
+        state.prepHoursLeft = 0;
+        state.day = 1;
+        state.phaseIndex = 0;
+        state.weatherId = 'clear';
+        state.fireFuel = 50;
+        state.activeTab = 'camp';
+        addLog('【极寒降临】暴雪彻底吞没了公路与电网，手中的钞票已成废纸。你关紧林屋木门，点起炉火——真正的寒冬生存开始了。', 'story');
+        playTone(220, 0.25, 'triangle', 0.05);
+      }
+
+      function advancePrepHours(hours) {
+        state.prepHoursLeft = Math.max(0, state.prepHoursLeft - hours);
+        if (state.prepHoursLeft <= 36 && !state.prepMilestones.h36) {
+          state.prepMilestones.h36 = true;
+          addLog('广播循环播报红色暴雪预警，各大超市门口已经排起了长队。', 'warn');
+        }
+        if (state.prepHoursLeft <= 24 && !state.prepMilestones.h24) {
+          state.prepMilestones.h24 = true;
+          addLog('恐慌性抢购爆发！全城物价上涨 30%，部分货架开始见底。', 'danger');
+        }
+        if (state.prepHoursLeft <= 12 && !state.prepMilestones.h12) {
+          state.prepMilestones.h12 = true;
+          addLog('凛冽北风已开始呼啸，主干道出现积冰，距离封城仅剩最后 12 小时！', 'danger');
+        }
+        if (state.prepHoursLeft <= 0) {
+          enterSurvivalStage();
+        }
+      }
+
+      // Advance time by 1 phase and apply survival tick
+      function advancePhase(isResting = false) {
+        if (state.gameOver) return;
+
+        // Burn fire
+        if (state.fireFuel > 0) {
+          const burn = state.weatherId === 'blizzard' ? 14 : 10;
+          state.fireFuel = clamp(state.fireFuel - burn, 0, 100);
+          if (state.fireFuel === 0) {
+            addLog('炉膛里的最后一点火星熄灭了，寒气迅速渗入屋内。', 'warn');
+          }
+        }
+
+        const temps = getTemperatures();
+
+        // Hunger & warmth tick
+        const hungerLoss = isResting ? 6 : 9;
+        state.hunger = clamp(state.hunger - hungerLoss, 0, 100);
+
+        if (state.stage === 'survival' && temps.indoor < 10) {
+          const coldPenalty = Math.ceil((10 - temps.indoor) * (isResting ? 0.55 : 0.7));
+          const coatResist = state.coatLevel * 1.5;
+          const netWarmthLoss = Math.max(2, Math.round(coldPenalty - coatResist));
+          state.warmth = clamp(state.warmth - netWarmthLoss, 0, 100);
+        } else if (temps.indoor >= 15) {
+          state.warmth = clamp(state.warmth + 6, 0, 100);
+        }
+
+        // Status effects
+        if (state.warmth <= 15 && !state.status.frostbite && Math.random() < 0.35) {
+          state.status.frostbite = true;
+          addLog('严寒刺骨，你的手指和脚趾失去了知觉——你患上了【冻伤】！', 'danger');
+        }
+
+        if (state.status.frostbite) {
+          state.hp = clamp(state.hp - 6, 0, 100);
+        }
+        if (state.status.sick) {
+          state.stamina = clamp(state.stamina - 6, 0, 100);
+          state.hp = clamp(state.hp - 3, 0, 100);
+        }
+
+        if (state.hunger === 0) {
+          state.hp = clamp(state.hp - 8, 0, 100);
+          addLog('极度的饥饿正在吞噬你的体力与生命。', 'danger');
+        }
+        if (state.warmth === 0) {
+          state.hp = clamp(state.hp - 10, 0, 100);
+          addLog('失温症正在恶化，你必须立刻生火或取暖！', 'danger');
+        }
+
+        if (state.weatherId === 'blizzard') {
+          state.sanity = clamp(state.sanity - 4, 0, 100);
+        } else if (state.weatherId === 'aurora' && getCurrentPhase().id === 'night') {
+          state.sanity = clamp(state.sanity + 8, 0, 100);
+          addLog('绚丽的极光掠过冰封的夜空，你感到一丝久违的平静。', 'good');
+        }
+
+        // Advance phase / day
+        state.phaseIndex += 1;
+        if (state.phaseIndex >= PHASES.length) {
+          state.phaseIndex = 0;
+          state.day += 1;
+          state.weatherId = pickWeather();
+          addLog(`新的一天开始了。今天的天气是【${getCurrentWeather().name}】。`, 'story');
+
+          // Trap check at dawn
+          if (state.tools.trap && Math.random() < 0.55) {
+            const meatGain = randInt(1, 2);
+            state.inv.rawMeat += meatGain;
+            addLog(`雪地捕兽夹传来了好消息，你收获了 ${meatGain} 份生肉。`, 'good');
+          }
+        }
+
+        checkEndings();
+        if (!state.gameOver && !state.pendingEvent) {
+          maybeTriggerRandomEvent();
+        }
+      }
+
+      function checkEndings() {
+        if (state.hp <= 0) {
+          state.hp = 0;
+          state.gameOver = true;
+          state.ending = {
+            win: false,
+            title: '余烬熄灭 · 生存失败',
+            desc: `你在第 ${state.day} 天的凛冬中倒下了。风雪掩埋了林屋的痕迹，只留下一段未竟的日志。`
+          };
+          addLog('你的意识逐渐模糊，彻底融入了这片无尽的寒冬。', 'danger');
+          playTone(150, 0.5, 'sawtooth', 0.05);
+          return;
+        }
+
+        if (state.radioProgress >= 100) {
+          state.gameOver = true;
+          state.ending = {
+            win: true,
+            title: '信号接通 · 成功获救',
+            desc: `第 ${state.day} 天，你修好了无线电并锁定了北方避难所的频段。三天后，履带救援车的灯光刺破了风雪！`
+          };
+          addLog('无线电里传来了清晰的人声：“收到你的坐标，保持炉火，我们正在赶来！”', 'good');
+          playTone(523, 0.25, 'triangle', 0.06);
+          return;
+        }
+
+        if (state.day > 30) {
+          state.gameOver = true;
+          state.ending = {
+            win: true,
+            title: '熬过极寒 · 凛冬幸存者',
+            desc: '第 31 天的清晨，第一缕真正带着暖意的阳光照在融化的冰棱上。你靠着自己的双手撑过了这场末日寒冬！'
+          };
+          addLog('屋檐下的冰锥开始滴水——最漫长的冬天终于过去了。', 'good');
+          playTone(587, 0.3, 'triangle', 0.06);
+        }
+      }
+
+      // Random Narrative Events
+      const RANDOM_EVENTS = [
+        {
+          id: 'knock_door',
+          title: '风雪夜的敲门声',
+          desc: '门外传来急促而虚弱的敲门声。一名裹着破旧棉衣的流浪者瑟瑟发抖地站在雪地里，恳求借一点热火或食物。',
+          condition: () => state.day >= 2,
+          choices: [
+            {
+              label: '分给他 1 份食物，让他烤一会儿火',
+              can: () => state.inv.food >= 1,
+              run: () => {
+                state.inv.food -= 1;
+                state.sanity = clamp(state.sanity + 12, 0, 100);
+                state.inv.coal += 1;
+                state.inv.herbs += 1;
+                addLog('流浪者感激地留下 1 块煤炭和 1 份草药后悄然离开，你的内心也暖了不少。', 'good');
+              }
+            },
+            {
+              label: '拒绝开门，紧守门窗',
+              can: () => true,
+              run: () => {
+                state.sanity = clamp(state.sanity - 6, 0, 100);
+                addLog('你隔着门板拒绝了他。不久后门外重归死寂，只剩风雪呼啸。', 'warn');
+              }
+            }
+          ]
+        },
+        {
+          id: 'frozen_crate',
+          title: '雪堆下的补给箱',
+          desc: '你在屋后清理积雪时，发现一个被冻在冰壳里的旧急救箱，但撬开它需要消耗不少体力。',
+          condition: () => state.stamina >= 15,
+          choices: [
+            {
+              label: '耗费体力强行撬开 (-15 体力)',
+              can: () => state.stamina >= 15,
+              run: () => {
+                state.stamina = clamp(state.stamina - 15, 0, 100);
+                state.inv.meds += 1;
+                state.inv.cloth += 1;
+                addLog('你费力撬开了冰封的箱子，里面竟然还有 1 份药品和 1 份布料！', 'good');
+              }
+            },
+            {
+              label: '保存体力，暂不理会',
+              can: () => true,
+              run: () => {
+                addLog('你决定不冒险消耗体力，把精力留给更紧迫的生存任务。', 'normal');
+              }
+            }
+          ]
+        },
+        {
+          id: 'chimney_clog',
+          title: '烟囱结冰堵塞',
+          desc: '浓烟开始倒灌进屋内，屋顶的烟囱被厚厚的冰凌堵住了。必须爬上去清理，或者暂时熄火。',
+          condition: () => state.fireFuel > 15,
+          choices: [
+            {
+              label: '冒寒爬上屋顶敲碎冰凌 (-10 体温, -10 体力)',
+              can: () => true,
+              run: () => {
+                state.warmth = clamp(state.warmth - 10, 0, 100);
+                state.stamina = clamp(state.stamina - 10, 0, 100);
+                addLog('你顶着寒风清除了冰凌，烟囱重新恢复畅通，炉火安全地燃烧着。', 'warn');
+              }
+            },
+            {
+              label: '浇灭部分炉火减少烟雾 (-20 燃料)',
+              can: () => true,
+              run: () => {
+                state.fireFuel = clamp(state.fireFuel - 20, 0, 100);
+                addLog('你压低了火势，浓烟散去，但屋内的温度也随之下降了。', 'warn');
+              }
+            }
+          ]
+        },
+        {
+          id: 'radio_static',
+          title: '夜半的微弱电波',
+          desc: '尽管无线电尚未修好，但电流声中忽然闪过一段断断续续的摩斯电码，似乎来自北方。',
+          condition: () => state.radioProgress < 100,
+          choices: [
+            {
+              label: '专注记录频段并校准线圈 (+15% 无线电进度, -8 理智)',
+              can: () => true,
+              run: () => {
+                state.radioProgress = clamp(state.radioProgress + 15, 0, 100);
+                state.sanity = clamp(state.sanity - 8, 0, 100);
+                addLog('你在刺耳的杂音中勉强记下了关键频段，无线电修复进度大幅提升！', 'good');
+                checkEndings();
+              }
+            },
+            {
+              label: '关掉开关，先保证睡眠',
+              can: () => true,
+              run: () => {
+                state.stamina = clamp(state.stamina + 8, 0, 100);
+                addLog('你闭上眼睛休息，杂音在梦境边缘逐渐远去。', 'normal');
+              }
+            }
+          ]
+        }
+      ];
+
+      function maybeTriggerRandomEvent() {
+        if (Math.random() > 0.24) return;
+        const pool = RANDOM_EVENTS.filter(ev => ev.condition());
+        if (pool.length === 0) return;
+        const ev = pool[randInt(0, pool.length - 1)];
+        state.pendingEvent = ev.id;
+        playTone(380, 0.18, 'triangle', 0.04);
+      }
+
+      const PREP_TABS = [
+        { id: 'prep_market', label: '食品超市' },
+        { id: 'prep_pharmacy', label: '医药户外' },
+        { id: 'prep_hardware', label: '五金能源' },
+        { id: 'prep_work', label: '打工与整备' }
+      ];
+
+      const SURVIVAL_TABS = [
+        { id: 'camp', label: '营地整备' },
+        { id: 'explore', label: '外出搜刮' },
+        { id: 'craft', label: '制造与求援' }
+      ];
+
+      const PREP_ACTIONS = {
+        prep_market: [
+          {
+            id: 'buy_food_pack',
+            title: '抢购口粮组合',
+            desc: '采购耐储存的压缩饼干、肉罐头与瓶装水。',
+            getCost: () => `¥${getPrepPrice(180)} | 耗时 4h | 熟食 +3, 净水 +2`,
+            can: () => state.cash >= getPrepPrice(180) && state.prepHoursLeft >= 4,
+            run: () => {
+              const p = getPrepPrice(180);
+              state.cash -= p;
+              state.inv.food += 3;
+              state.inv.water += 2;
+              addLog(`花费 ¥${p} 抢购了 3 份熟食罐头和 2 瓶净水。`, 'good');
+              advancePrepHours(4);
+            }
+          },
+          {
+            id: 'buy_water_bulk',
+            title: '整箱囤积净水',
+            desc: '极寒停水前，提前搬运整箱饮用水。',
+            getCost: () => `¥${getPrepPrice(100)} | 耗时 3h | 净水 +5`,
+            can: () => state.cash >= getPrepPrice(100) && state.prepHoursLeft >= 3,
+            run: () => {
+              const p = getPrepPrice(100);
+              state.cash -= p;
+              state.inv.water += 5;
+              addLog(`花费 ¥${p} 搬回一箱 5 瓶净水。`, 'good');
+              advancePrepHours(3);
+            }
+          },
+          {
+            id: 'buy_meat',
+            title: '购买冷冻生肉',
+            desc: '零下几十度的室外就是天然冰箱，生肉可长期保存。',
+            getCost: () => `¥${getPrepPrice(150)} | 耗时 3h | 生肉 +3`,
+            can: () => state.cash >= getPrepPrice(150) && state.prepHoursLeft >= 3,
+            run: () => {
+              const p = getPrepPrice(150);
+              state.cash -= p;
+              state.inv.rawMeat += 3;
+              addLog(`花费 ¥${p} 买下 3 份冷冻肉块。`, 'good');
+              advancePrepHours(3);
+            }
+          },
+          {
+            id: 'buy_coffee',
+            title: '购买热饮与黑巧克力',
+            desc: '高热量零食与速溶热饮，能迅速恢复体力与理智。',
+            getCost: () => `¥${getPrepPrice(130)} | 耗时 2h | 热饮/可可 +3`,
+            can: () => state.cash >= getPrepPrice(130) && state.prepHoursLeft >= 2,
+            run: () => {
+              const p = getPrepPrice(130);
+              state.cash -= p;
+              state.inv.coffee += 3;
+              addLog(`花费 ¥${p} 买下 3 份热饮与高能巧克力。`, 'good');
+              advancePrepHours(2);
+            }
+          }
+        ],
+        prep_pharmacy: [
+          {
+            id: 'buy_meds',
+            title: '药店采购急救包',
+            desc: '购入抗生素、冻伤膏与驱寒草药包，有备无患。',
+            getCost: () => `¥${getPrepPrice(240)} | 耗时 4h | 药品 +2, 草药 +2`,
+            can: () => state.cash >= getPrepPrice(240) && state.prepHoursLeft >= 4,
+            run: () => {
+              const p = getPrepPrice(240);
+              state.cash -= p;
+              state.inv.meds += 2;
+              state.inv.herbs += 2;
+              addLog(`花费 ¥${p} 在药店配齐了 2 份药品和 2 份草药。`, 'good');
+              advancePrepHours(4);
+            }
+          },
+          {
+            id: 'buy_heatpack',
+            title: '囤积暖宝宝与酒精块',
+            desc: '无需生火即可瞬间取暖的应急热源。',
+            getCost: () => `¥${getPrepPrice(140)} | 耗时 3h | 暖宝宝 +4`,
+            can: () => state.cash >= getPrepPrice(140) && state.prepHoursLeft >= 3,
+            run: () => {
+              const p = getPrepPrice(140);
+              state.cash -= p;
+              state.inv.heatpack += 4;
+              addLog(`花费 ¥${p} 买回 4 盒暖宝宝与固体酒精块。`, 'good');
+              advancePrepHours(3);
+            }
+          },
+          {
+            id: 'buy_cloth',
+            title: '采购厚毛毯与布料',
+            desc: '用于缝制加厚防寒服，抵御外出时的刺骨寒风。',
+            getCost: () => `¥${getPrepPrice(160)} | 耗时 3h | 布料 +3`,
+            can: () => state.cash >= getPrepPrice(160) && state.prepHoursLeft >= 3,
+            run: () => {
+              const p = getPrepPrice(160);
+              state.cash -= p;
+              state.inv.cloth += 3;
+              addLog(`花费 ¥${p} 买下 3 卷厚实布料与毛毯。`, 'good');
+              advancePrepHours(3);
+            }
+          }
+        ],
+        prep_hardware: [
+          {
+            id: 'buy_wood',
+            title: '拉运干柴木料',
+            desc: '在木材行购买劈好的干柴，既能生火也能加固屋子。',
+            getCost: () => `¥${getPrepPrice(140)} | 耗时 4h | 木材 +6`,
+            can: () => state.cash >= getPrepPrice(140) && state.prepHoursLeft >= 4,
+            run: () => {
+              const p = getPrepPrice(140);
+              state.cash -= p;
+              state.inv.wood += 6;
+              addLog(`花费 ¥${p} 运回 6 捆干燥木柴。`, 'good');
+              advancePrepHours(4);
+            }
+          },
+          {
+            id: 'buy_coal',
+            title: '煤场采购无烟煤',
+            desc: '燃烧持久且发热量大，是熬过暴风雪的关键燃料。',
+            getCost: () => `¥${getPrepPrice(220)} | 耗时 4h | 煤炭 +4`,
+            can: () => state.cash >= getPrepPrice(220) && state.prepHoursLeft >= 4,
+            run: () => {
+              const p = getPrepPrice(220);
+              state.cash -= p;
+              state.inv.coal += 4;
+              addLog(`花费 ¥${p} 囤积了 4 袋优质无烟煤。`, 'good');
+              advancePrepHours(4);
+            }
+          },
+          {
+            id: 'buy_scrap',
+            title: '五金店买铁皮零件',
+            desc: '用于加固庇护所门窗，以及日后修复无线电设备。',
+            getCost: () => `¥${getPrepPrice(180)} | 耗时 4h | 废金属 +4`,
+            can: () => state.cash >= getPrepPrice(180) && state.prepHoursLeft >= 4,
+            run: () => {
+              const p = getPrepPrice(180);
+              state.cash -= p;
+              state.inv.scrap += 4;
+              addLog(`花费 ¥${p} 买回 4 份废金属与五金配件。`, 'good');
+              advancePrepHours(4);
+            }
+          },
+          {
+            id: 'buy_battery',
+            title: '购买高容量电池组',
+            desc: '用于驱动无线电设备或应急照明安神。',
+            getCost: () => `¥${getPrepPrice(150)} | 耗时 2h | 电池 +3`,
+            can: () => state.cash >= getPrepPrice(150) && state.prepHoursLeft >= 2,
+            run: () => {
+              const p = getPrepPrice(150);
+              state.cash -= p;
+              state.inv.battery += 3;
+              addLog(`花费 ¥${p} 购入了 3 组耐低温高容量电池。`, 'good');
+              advancePrepHours(2);
+            }
+          },
+          {
+            id: 'buy_axe',
+            title: '购买精钢手斧',
+            desc: '寒冬开始后砍伐枯木林木材产量永久 +2。',
+            getCost: () => `¥${getPrepPrice(320)} | 耗时 3h | 获得手斧`,
+            can: () => !state.tools.axe && state.cash >= getPrepPrice(320) && state.prepHoursLeft >= 3,
+            run: () => {
+              const p = getPrepPrice(320);
+              state.cash -= p;
+              state.tools.axe = true;
+              addLog(`花费 ¥${p} 买了一把趁手的精钢手斧。`, 'good');
+              advancePrepHours(3);
+            }
+          },
+          {
+            id: 'buy_trap',
+            title: '购买雪地捕兽夹',
+            desc: '寒冬开始后每天清晨有 55% 概率自动收获生肉。',
+            getCost: () => `¥${getPrepPrice(280)} | 耗时 3h | 获得捕兽夹`,
+            can: () => !state.tools.trap && state.cash >= getPrepPrice(280) && state.prepHoursLeft >= 3,
+            run: () => {
+              const p = getPrepPrice(280);
+              state.cash -= p;
+              state.tools.trap = true;
+              addLog(`花费 ¥${p} 购入了雪地捕兽夹。`, 'good');
+              advancePrepHours(3);
+            }
+          }
+        ],
+        prep_work: [
+          {
+            id: 'work_supermarket',
+            title: '打工：超市抢购理货',
+            desc: '帮人满为患的超市搬货补架，换取现金与一份口粮。',
+            getCost: () => '耗时 5h | 体力 -15 | 现金 +¥320, 熟食 +1',
+            can: () => state.stamina >= 15 && state.prepHoursLeft >= 5,
+            run: () => {
+              state.stamina = clamp(state.stamina - 15, 0, 100);
+              state.cash += 320;
+              state.inv.food += 1;
+              addLog('你在超市忙活了 5 个小时，拿到 ¥320 报酬和 1 份临期罐头。', 'good');
+              advancePrepHours(5);
+            }
+          },
+          {
+            id: 'work_carpentry',
+            title: '打工：帮邻居封窗加固',
+            desc: '替附近住户钉好防风木板，顺便留下多余的木料与铁皮。',
+            getCost: () => '耗时 6h | 体力 -20 | 现金 +¥280, 木材 +3, 废金属 +2',
+            can: () => state.stamina >= 20 && state.prepHoursLeft >= 6,
+            run: () => {
+              state.stamina = clamp(state.stamina - 20, 0, 100);
+              state.cash += 280;
+              state.inv.wood += 3;
+              state.inv.scrap += 2;
+              addLog('忙完活后，邻居付了 ¥280 工钱，还把剩下的 3 根木材和 2 份废金属送给了你。', 'good');
+              advancePrepHours(6);
+            }
+          },
+          {
+            id: 'work_delivery',
+            title: '打工：急送防寒医疗包',
+            desc: '冒着寒风跑腿运送紧缺物资，报酬丰厚但消耗体力与体温。',
+            getCost: () => '耗时 5h | 体力 -18, 体温 -6 | 现金 +¥380, 药品 +1',
+            can: () => state.stamina >= 18 && state.prepHoursLeft >= 5,
+            run: () => {
+              state.stamina = clamp(state.stamina - 18, 0, 100);
+              state.warmth = clamp(state.warmth - 6, 0, 100);
+              state.cash += 380;
+              state.inv.meds += 1;
+              addLog('你顶着北风完成了急送任务，赚到 ¥380 报酬并获赠 1 份备用药品。', 'good');
+              advancePrepHours(5);
+            }
+          },
+          {
+            id: 'work_snow',
+            title: '打工：清理社区积雪',
+            desc: '帮社区铲除主干道积雪，换取工钱与煤炭补贴。',
+            getCost: () => '耗时 4h | 体力 -14, 体温 -5 | 现金 +¥240, 煤炭 +1',
+            can: () => state.stamina >= 14 && state.prepHoursLeft >= 4,
+            run: () => {
+              state.stamina = clamp(state.stamina - 14, 0, 100);
+              state.warmth = clamp(state.warmth - 5, 0, 100);
+              state.cash += 240;
+              state.inv.coal += 1;
+              addLog('铲雪工作让你赚到 ¥240，社区还发放了 1 袋煤炭补贴。', 'good');
+              advancePrepHours(4);
+            }
+          },
+          {
+            id: 'prep_rest_home',
+            title: '家中短休恢复体力',
+            desc: '在暖和的屋里小睡一会儿，恢复打工消耗的体力。',
+            getCost: () => '耗时 4h | 体力 +35, 体温 +12',
+            can: () => state.prepHoursLeft >= 4,
+            run: () => {
+              state.stamina = clamp(state.stamina + 35, 0, 100);
+              state.warmth = clamp(state.warmth + 12, 0, 100);
+              addLog('你在屋里舒舒服服地睡了一觉，精力恢复了不少。', 'normal');
+              advancePrepHours(4);
+            }
+          },
+          {
+            id: 'prep_search_home',
+            title: '翻找老屋储藏室',
+            desc: '彻底清理家中角落，翻出遗忘的零钱与旧物（限 1 次）。',
+            getCost: () => '耗时 3h | 现金 +¥250, 木材 +1, 布料 +1',
+            can: () => !state.prepHomeSearched && state.prepHoursLeft >= 3,
+            run: () => {
+              state.prepHomeSearched = true;
+              state.cash += 250;
+              state.inv.wood += 1;
+              state.inv.cloth += 1;
+              addLog('你在旧柜子底层翻出 ¥250 备用现金、1 捆干柴和 1 块旧毛毯。', 'good');
+              advancePrepHours(3);
+            }
+          },
+          {
+            id: 'prep_fortify',
+            title: `提前加固林屋 (Lv.${state.shelterLevel} → ${state.shelterLevel + 1})`,
+            desc: '趁着天还没完全冻透，用木板与铁皮封死漏风的窗缝。',
+            getCost: () => `耗时 6h | 木材 -2, 废金属 -1 | 保温 +4°C`,
+            can: () => state.shelterLevel < 5 && state.inv.wood >= 2 && state.inv.scrap >= 1 && state.prepHoursLeft >= 6,
+            run: () => {
+              state.inv.wood -= 2;
+              state.inv.scrap -= 1;
+              state.shelterLevel += 1;
+              addLog(`你提前将庇护所加固至 Lv.${state.shelterLevel}，门窗严丝合缝。`, 'good');
+              advancePrepHours(6);
+            }
+          },
+          {
+            id: 'prep_sew_coat',
+            title: `缝制加厚防寒服 (Lv.${state.coatLevel} → ${state.coatLevel + 1})`,
+            desc: '将买来的布料缝入大衣内衬，为极寒做好准备。',
+            getCost: () => `耗时 5h | 布料 -2 | 抗寒提升`,
+            can: () => state.coatLevel < 5 && state.inv.cloth >= 2 && state.prepHoursLeft >= 5,
+            run: () => {
+              state.inv.cloth -= 2;
+              state.coatLevel += 1;
+              addLog(`防寒服提前升级至 Lv.${state.coatLevel}，穿在身上暖和多了。`, 'good');
+              advancePrepHours(5);
+            }
+          },
+          {
+            id: 'prep_finish_early',
+            title: '返回林屋，迎战寒冬',
+            desc: '采购已就绪，立即锁紧房门进入寒冬生存第 1 天。',
+            getCost: () => '立即进入寒冬生存阶段',
+            can: () => true,
+            run: () => {
+              enterSurvivalStage();
+            }
+          }
+        ]
+      };
+
+      // Actions definition
+      const ACTIONS = {
+        camp: [
+          {
+            id: 'add_wood',
+            title: '添入木材',
+            desc: '向炉膛添入干柴，维持基础取暖。',
+            cost: '木材 -1 | 燃料 +25%',
+            can: () => state.inv.wood >= 1 && state.fireFuel < 100,
+            run: () => {
+              state.inv.wood -= 1;
+              state.fireFuel = clamp(state.fireFuel + 25, 0, 100);
+              addLog('你将一根木材投入炉膛，橘红的火苗重新舔舐着木柴。', 'good');
+              playTone(260, 0.12);
+            }
+          },
+          {
+            id: 'add_coal',
+            title: '加入煤炭',
+            desc: '煤炭耐烧且热量极高，适合对抗极寒。',
+            cost: '煤炭 -1 | 燃料 +50%',
+            can: () => state.inv.coal >= 1 && state.fireFuel < 100,
+            run: () => {
+              state.inv.coal -= 1;
+              state.fireFuel = clamp(state.fireFuel + 50, 0, 100);
+              addLog('煤炭在炉中发出沉稳的爆裂声，浓厚的暖意迅速充满屋子。', 'good');
+              playTone(300, 0.15);
+            }
+          },
+          {
+            id: 'eat_food',
+            title: '食用口粮',
+            desc: '吃一份罐头或干粮，补充热量与生命。',
+            cost: '熟食 -1 | 饱食 +32, 生命 +6',
+            can: () => state.inv.food >= 1,
+            run: () => {
+              state.inv.food -= 1;
+              state.hunger = clamp(state.hunger + 32, 0, 100);
+              state.hp = clamp(state.hp + 6, 0, 100);
+              addLog('你吃下一份口粮，胃里终于有了些踏实的感觉。', 'good');
+            }
+          },
+          {
+            id: 'cook_meat',
+            title: '营火烤肉',
+            desc: '利用炉火将生肉烤熟并立即食用。',
+            cost: '需营火 | 生肉 -1 | 饱食 +36, 体温 +6',
+            can: () => state.fireFuel > 0 && state.inv.rawMeat >= 1,
+            run: () => {
+              state.inv.rawMeat -= 1;
+              state.hunger = clamp(state.hunger + 36, 0, 100);
+              state.warmth = clamp(state.warmth + 6, 0, 100);
+              addLog('滋滋作响的烤肉香气弥漫在林屋里，驱散了不少寒意。', 'good');
+            }
+          },
+          {
+            id: 'brew_tea',
+            title: '煮热草药茶',
+            desc: '驱寒安神，并有 60% 概率治愈【风寒】。',
+            cost: '需营火 | 草药 -1, 净水 -1 | 体温 +20, 理智 +15',
+            can: () => state.fireFuel > 0 && state.inv.herbs >= 1 && state.inv.water >= 1,
+            run: () => {
+              state.inv.herbs -= 1;
+              state.inv.water -= 1;
+              state.warmth = clamp(state.warmth + 20, 0, 100);
+              state.sanity = clamp(state.sanity + 15, 0, 100);
+              let msg = '滚烫的草药茶顺着喉咙暖到四肢，紧绷的神经也舒缓下来。';
+              const cureChance = state.characterId === 'nurse' ? 1.0 : 0.6;
+              if (state.status.sick && Math.random() < cureChance) {
+                state.status.sick = false;
+                msg += ' 你的【风寒】痊愈了！';
+              }
+              addLog(msg, 'good');
+            }
+          },
+          {
+            id: 'eat_coffee',
+            title: '冲泡热饮/吃巧克力',
+            desc: '无需营火，快速恢复体力并安抚情绪。',
+            cost: '热饮/可可 -1 | 体力 +22, 理智 +16',
+            can: () => state.inv.coffee >= 1,
+            run: () => {
+              state.inv.coffee -= 1;
+              state.stamina = clamp(state.stamina + 22, 0, 100);
+              state.sanity = clamp(state.sanity + 16, 0, 100);
+              addLog('香甜的可可与黑巧克力让你精神一振，紧绷的神经舒缓了许多。', 'good');
+            }
+          },
+          {
+            id: 'use_heatpack',
+            title: '使用暖宝宝/酒精块',
+            desc: '无需营火，立刻驱散寒意并恢复大量体温。',
+            cost: '暖宝宝 -1 | 体温 +28',
+            can: () => state.inv.heatpack >= 1,
+            run: () => {
+              state.inv.heatpack -= 1;
+              state.warmth = clamp(state.warmth + 28, 0, 100);
+              addLog('你拆开暖宝宝贴在胸口，一股稳定的暖流迅速传遍全身。', 'good');
+            }
+          },
+          {
+            id: 'use_meds',
+            title: '使用医疗包',
+            desc: '处理伤口，彻底治愈【冻伤】与【风寒】。',
+            cost: '药品 -1 | 生命 +30 (护士+45), 清除负面状态',
+            can: () => state.inv.meds >= 1,
+            run: () => {
+              state.inv.meds -= 1;
+              const heal = state.characterId === 'nurse' ? 45 : 30;
+              state.hp = clamp(state.hp + heal, 0, 100);
+              state.status.frostbite = false;
+              state.status.sick = false;
+              addLog(`你仔细清理并包扎了伤口，生命恢复 ${heal} 点，负面状态已清除。`, 'good');
+            }
+          },
+          {
+            id: 'rest',
+            title: '裹毯休息',
+            desc: '推进 1 个时段，恢复大量体力与少量理智。',
+            cost: '推进时段 | 体力 +32, 理智 +6',
+            can: () => true,
+            run: () => {
+              state.stamina = clamp(state.stamina + 32, 0, 100);
+              state.sanity = clamp(state.sanity + 6, 0, 100);
+              addLog('你裹紧毯子合眼小憩，恢复了一些精力。', 'normal');
+              advancePhase(true);
+            }
+          }
+        ],
+        explore: [
+          {
+            id: 'scav_forest',
+            title: '探索枯木林',
+            desc: '砍伐枯枝与寻找耐寒草药，风险较低。',
+            cost: '推进时段 | 体力 -22, 体温 -8',
+            can: () => state.stamina >= 22,
+            run: () => {
+              const w = getCurrentWeather();
+              const stamCost = state.characterId === 'lumberjack' ? 18 : 22;
+              state.stamina = clamp(state.stamina - stamCost, 0, 100);
+              const coldHit = Math.max(4, Math.round(8 + Math.abs(w.tempMod) * 0.6 - state.coatLevel * 1.5));
+              state.warmth = clamp(state.warmth - coldHit, 0, 100);
+              const woodGain = randInt(2, 4) + (state.tools.axe ? 2 : 0) + (state.characterId === 'lumberjack' ? 2 : 0);
+              const herbGain = Math.random() < 0.45 ? 1 : 0;
+              state.inv.wood += woodGain;
+              state.inv.herbs += herbGain;
+              let bonusMsg = '';
+              if (state.characterId === 'explorer' && Math.random() < 0.35) {
+                state.inv.water += 1;
+                bonusMsg = '（探险者天赋：额外发现 1 瓶净水）';
+              }
+              addLog(`你在枯木林搜集了 ${woodGain} 根木材${herbGain ? '和 1 份草药' : ''}。${bonusMsg}`, 'good');
+              const sickChance = (0.12 + w.riskMod) * (state.characterId === 'nurse' ? 0.5 : 1);
+              if (Math.random() < sickChance) {
+                state.status.sick = true;
+                addLog('林间刺骨的穿堂风让你剧烈咳嗽起来，你染上了【风寒】。', 'danger');
+              }
+              advancePhase(false);
+            }
+          },
+          {
+            id: 'scav_store',
+            title: '搜刮废弃便利店',
+            desc: '寻找残留的罐头、瓶装水与布料。',
+            cost: '推进时段 | 体力 -26, 体温 -10',
+            can: () => state.stamina >= 26,
+            run: () => {
+              const w = getCurrentWeather();
+              state.stamina = clamp(state.stamina - 26, 0, 100);
+              const coldHit = Math.max(5, Math.round(10 + Math.abs(w.tempMod) * 0.6 - state.coatLevel * 1.5));
+              state.warmth = clamp(state.warmth - coldHit, 0, 100);
+              const foodGain = randInt(1, 2);
+              const waterGain = randInt(1, 2);
+              const clothGain = Math.random() < 0.6 ? 1 : 0;
+              state.inv.food += foodGain;
+              state.inv.water += waterGain;
+              state.inv.cloth += clothGain;
+              addLog(`你在倒塌的货架间翻出了 ${foodGain} 份熟食、${waterGain} 瓶净水${clothGain ? '和 1 份布料' : ''}。`, 'good');
+              if (Math.random() < 0.15 + w.riskMod) {
+                state.hp = clamp(state.hp - 10, 0, 100);
+                addLog('货架上的碎玻璃划伤了你的手臂 (-10 生命)。', 'warn');
+              }
+              advancePhase(false);
+            }
+          },
+          {
+            id: 'scav_highway',
+            title: '探查冻土高速路',
+            desc: '搜寻废弃车辆中的废金属、煤炭与急救品。',
+            cost: '推进时段 | 体力 -30, 体温 -13',
+            can: () => state.stamina >= 30,
+            run: () => {
+              const w = getCurrentWeather();
+              state.stamina = clamp(state.stamina - 30, 0, 100);
+              const coldHit = Math.max(6, Math.round(13 + Math.abs(w.tempMod) * 0.7 - state.coatLevel * 1.5));
+              state.warmth = clamp(state.warmth - coldHit, 0, 100);
+              const scrapGain = randInt(1, 3);
+              const coalGain = Math.random() < 0.65 ? 1 : 0;
+              const medGain = Math.random() < 0.28 ? 1 : 0;
+              state.inv.scrap += scrapGain;
+              state.inv.coal += coalGain;
+              state.inv.meds += medGain;
+              addLog(`你在积雪掩埋的车厢里拆出 ${scrapGain} 份废金属${coalGain ? '、1 块煤炭' : ''}${medGain ? '和 1 份药品' : ''}。`, 'good');
+              if (Math.random() < 0.2 + w.riskMod) {
+                state.hp = clamp(state.hp - 12, 0, 100);
+                addLog('雪地打滑让你重重摔在冰面上 (-12 生命)。', 'danger');
+              }
+              advancePhase(false);
+            }
+          },
+          {
+            id: 'scav_station',
+            title: '前往旧气象站',
+            desc: '高风险区域，可能找到大量煤炭、药品与无线电零件。',
+            cost: '推进时段 | 体力 -35, 体温 -16',
+            can: () => state.stamina >= 35,
+            run: () => {
+              const w = getCurrentWeather();
+              state.stamina = clamp(state.stamina - 35, 0, 100);
+              const coldHit = Math.max(8, Math.round(16 + Math.abs(w.tempMod) * 0.75 - state.coatLevel * 1.5));
+              state.warmth = clamp(state.warmth - coldHit, 0, 100);
+              const coalGain = randInt(1, 2);
+              const scrapGain = randInt(2, 3);
+              const medGain = Math.random() < 0.45 ? 1 : 0;
+              state.inv.coal += coalGain;
+              state.inv.scrap += scrapGain;
+              state.inv.meds += medGain;
+              let extra = '';
+              if (state.radioProgress < 100 && Math.random() < 0.5) {
+                state.radioProgress = clamp(state.radioProgress + 15, 0, 100);
+                extra = '，还找到一块完好的电容 (+15% 无线电进度)';
+              }
+              addLog(`气象站收获颇丰：获得 ${coalGain} 煤炭、${scrapGain} 废金属${medGain ? '、1 药品' : ''}${extra}。`, 'good');
+              if (Math.random() < 0.26 + w.riskMod) {
+                state.hp = clamp(state.hp - 15, 0, 100);
+                addLog('狂风掀翻了铁皮门，撞伤了你的肩膀 (-15 生命)。', 'danger');
+              }
+              advancePhase(false);
+            }
+          }
+        ],
+        craft: [
+          {
+            id: 'craft_axe',
+            title: '锻造手斧',
+            desc: '永久提升每次砍伐枯木林的木材产量 (+2)。',
+            cost: '废金属 -3, 木材 -2',
+            can: () => !state.tools.axe && state.inv.scrap >= 3 && state.inv.wood >= 2,
+            run: () => {
+              state.inv.scrap -= 3;
+              state.inv.wood -= 2;
+              state.tools.axe = true;
+              addLog('你打磨好了一把结实的手斧，以后砍柴效率将大幅提升。', 'good');
+            }
+          },
+          {
+            id: 'craft_trap',
+            title: '制作雪地捕兽夹',
+            desc: '每天清晨有 55% 概率自动捕获 1-2 份生肉。',
+            cost: '废金属 -3, 木材 -2',
+            can: () => !state.tools.trap && state.inv.scrap >= 3 && state.inv.wood >= 2,
+            run: () => {
+              state.inv.scrap -= 3;
+              state.inv.wood -= 2;
+              state.tools.trap = true;
+              addLog('你在屋外雪地布下了捕兽夹，静待黎明的收获。', 'good');
+            }
+          },
+          {
+            id: 'upgrade_shelter',
+            title: `加固庇护所 (Lv.${state.shelterLevel} → ${state.shelterLevel + 1})`,
+            desc: '封堵墙缝，永久提高室内保温效果 (+4°C)。',
+            cost: `木材 -${2 + state.shelterLevel}, 废金属 -${1 + state.shelterLevel}`,
+            can: () => state.shelterLevel < 5 && state.inv.wood >= (2 + state.shelterLevel) && state.inv.scrap >= (1 + state.shelterLevel),
+            run: () => {
+              const wCost = 2 + state.shelterLevel;
+              const sCost = 1 + state.shelterLevel;
+              state.inv.wood -= wCost;
+              state.inv.scrap -= sCost;
+              state.shelterLevel += 1;
+              addLog(`庇护所升级至 Lv.${state.shelterLevel}，透风的缝隙被木板与铁皮封死。`, 'good');
+            }
+          },
+          {
+            id: 'upgrade_coat',
+            title: `缝制防寒服 (Lv.${state.coatLevel} → ${state.coatLevel + 1})`,
+            desc: '加厚内衬，永久减少外出与极寒时的体温流失。',
+            cost: `布料 -${1 + state.coatLevel}`,
+            can: () => state.coatLevel < 5 && state.inv.cloth >= (1 + state.coatLevel),
+            run: () => {
+              state.inv.cloth -= (1 + state.coatLevel);
+              state.coatLevel += 1;
+              addLog(`防寒服升级至 Lv.${state.coatLevel}，厚实的夹层让你更有底气面对风雪。`, 'good');
+            }
+          },
+          {
+            id: 'repair_radio',
+            title: '修复求救无线电',
+            desc: '修理电路板，进度达到 100% 即可发出救援信号获胜！',
+            cost: '废金属 -2, 煤炭 -1, 体力 -15 | 进度 +25%',
+            can: () => state.radioProgress < 100 && state.inv.scrap >= 2 && state.inv.coal >= 1 && state.stamina >= 15,
+            run: () => {
+              state.inv.scrap -= 2;
+              state.inv.coal -= 1;
+              state.stamina = clamp(state.stamina - 15, 0, 100);
+              const radioGain = state.characterId === 'engineer' ? 35 : 25;
+              state.radioProgress = clamp(state.radioProgress + radioGain, 0, 100);
+              addLog(`你焊接了受损的电容与线圈，无线电修复进度达到 ${state.radioProgress}%。`, 'good');
+              checkEndings();
+            }
+          },
+          {
+            id: 'battery_radio',
+            title: '电池驱动校准无线电',
+            desc: '使用高容量电池组稳压供电，大幅推进无线电进度。',
+            cost: '电池 -1, 废金属 -1, 体力 -10 | 进度 +30%',
+            can: () => state.radioProgress < 100 && state.inv.battery >= 1 && state.inv.scrap >= 1 && state.stamina >= 10,
+            run: () => {
+              state.inv.battery -= 1;
+              state.inv.scrap -= 1;
+              state.stamina = clamp(state.stamina - 10, 0, 100);
+              const gain = state.characterId === 'engineer' ? 40 : 30;
+              state.radioProgress = clamp(state.radioProgress + gain, 0, 100);
+              addLog(`你接入高容量电池组并稳定了发射功率，无线电进度达到 ${state.radioProgress}%！`, 'good');
+              checkEndings();
+            }
+          }
+        ]
+      };
+
+      // Rendering
+      function render() {
+        const phase = getCurrentPhase();
+        const weather = getCurrentWeather();
+        const temps = getTemperatures();
+
+        if (state.stage === 'char_select') {
+          document.getElementById('envPanelTitle').textContent = '准备阶段';
+          document.getElementById('dayPhaseText').textContent = '选择人物';
+          document.getElementById('weatherText').textContent = '暴雪预警';
+          document.getElementById('tempText').textContent = '-2°C / 14°C';
+          document.getElementById('fireLabel').textContent = '倒计时';
+          const fireEl = document.getElementById('fireText');
+          fireEl.textContent = '48 小时';
+          fireEl.style.color = 'var(--frost)';
+          document.getElementById('fourthLabel').textContent = '当前身份';
+          const radioEl = document.getElementById('radioText');
+          radioEl.textContent = '待选择';
+          radioEl.style.color = 'var(--text-muted)';
+        } else if (state.stage === 'prep') {
+          document.getElementById('envPanelTitle').textContent = '寒冬倒计时';
+          document.getElementById('dayPhaseText').textContent = `距极寒 ${state.prepHoursLeft} 小时`;
+          document.getElementById('weatherText').textContent = state.prepHoursLeft <= 12 ? '暴风雪逼近' : '暴雪预警';
+          const prepOutTemp = -2 - Math.floor((48 - state.prepHoursLeft) / 4);
+          document.getElementById('tempText').textContent = `${prepOutTemp}°C / 14°C`;
+          document.getElementById('fireLabel').textContent = '物价状态';
+          const fireEl = document.getElementById('fireText');
+          fireEl.textContent = state.prepHoursLeft <= 24 ? '抢购涨价 (+30%)' : '供应正常';
+          fireEl.style.color = state.prepHoursLeft <= 24 ? 'var(--danger)' : 'var(--good)';
+          document.getElementById('fourthLabel').textContent = '现金积蓄';
+          const radioEl = document.getElementById('radioText');
+          radioEl.textContent = `¥${state.cash}`;
+          radioEl.style.color = 'var(--good)';
+        } else {
+          document.getElementById('envPanelTitle').textContent = '气候与庇护所';
+          document.getElementById('dayPhaseText').textContent = `第 ${state.day} 天 · ${phase.name}`;
+          document.getElementById('weatherText').textContent = weather.name;
+          document.getElementById('tempText').textContent = `${temps.ambient}°C / ${temps.indoor}°C`;
+          document.getElementById('fireLabel').textContent = '营火余烬';
+          const fireLabel = state.fireFuel > 55 ? '旺火' : state.fireFuel > 0 ? '微火' : '熄灭';
+          const fireEl = document.getElementById('fireText');
+          fireEl.textContent = `${fireLabel} (${state.fireFuel}%)`;
+          fireEl.style.color = state.fireFuel > 0 ? 'var(--ember)' : 'var(--danger)';
+          document.getElementById('fourthLabel').textContent = '救援信号';
+          const radioEl = document.getElementById('radioText');
+          radioEl.textContent = `${state.radioProgress}%`;
+          radioEl.style.color = 'var(--text-main)';
+        }
+
+        // Badges
+        const badgesEl = document.getElementById('statusBadges');
+        badgesEl.innerHTML = '';
+        if (state.status.frostbite) {
+          badgesEl.innerHTML += '<span class="badge warn">冻伤 (持续扣血)</span>';
+        }
+        if (state.status.sick) {
+          badgesEl.innerHTML += '<span class="badge warn">风寒 (体力/生命下降)</span>';
+        }
+        if (!state.status.frostbite && !state.status.sick) {
+          badgesEl.innerHTML += '<span class="badge ok">健康状况良好</span>';
+        }
+        if (temps.indoor < 10) {
+          badgesEl.innerHTML += '<span class="badge warn">室内寒冷</span>';
+        } else {
+          badgesEl.innerHTML += '<span class="badge ember">室内温暖</span>';
+        }
+
+        // Vitals
+        const vitals = [
+          { label: '生命', val: state.hp, color: '#ef4444' },
+          { label: '体温', val: state.warmth, color: '#38bdf8' },
+          { label: '饱食', val: state.hunger, color: '#f59e0b' },
+          { label: '体力', val: state.stamina, color: '#4ade80' },
+          { label: '理智', val: state.sanity, color: '#c084fc' }
+        ];
+        const vitalsEl = document.getElementById('vitalsContainer');
+        vitalsEl.innerHTML = vitals.map(v => `
+          <div class="vital-item">
+            <div class="vital-head">
+              <span>${v.label}</span>
+              <span style="font-family: var(--font-mono);">${v.val} / 100</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: ${v.val}%; background: ${v.color};"></div>
+            </div>
+          </div>
+        `).join('');
+
+        // Inventory
+        const invEl = document.getElementById('inventoryGrid');
+        invEl.innerHTML = ITEM_META.map(item => `
+          <div class="inv-item">
+            <span class="inv-name">${item.name}</span>
+            <span class="inv-qty">${state.inv[item.key] || 0}</span>
+          </div>
+        `).join('');
+
+        // Gear & Character
+        const ch = CHARACTERS.find(c => c.id === state.characterId);
+        const gearEl = document.getElementById('gearList');
+        gearEl.innerHTML = `
+          <div class="gear-row"><span>幸存者</span><span>${ch ? escapeHtml(ch.name) : '未选择'}</span></div>
+          <div class="gear-row"><span>庇护所保温</span><span>Lv.${state.shelterLevel} / 5</span></div>
+          <div class="gear-row"><span>防寒衣物</span><span>Lv.${state.coatLevel} / 5</span></div>
+          <div class="gear-row"><span>手斧 / 捕兽夹</span><span>${state.tools.axe ? '有手斧' : '无手斧'} · ${state.tools.trap ? '有兽夹' : '无兽夹'}</span></div>
+        `;
+
+        // Logs
+        const logEl = document.getElementById('logStream');
+        logEl.innerHTML = state.logs.map(l => `
+          <div class="log-entry ${l.type || 'normal'}">
+            <span class="log-time">[${escapeHtml(l.time)}]</span>
+            <span>${escapeHtml(l.text)}</span>
+          </div>
+        `).join('');
+        logEl.scrollTop = logEl.scrollHeight;
+
+        // Ending or Character Select or Event or Actions
+        const endingEl = document.getElementById('endingBanner');
+        const eventEl = document.getElementById('eventBox');
+        const actionPanel = document.getElementById('actionPanel');
+        const charPanel = document.getElementById('charSelectPanel');
+
+        if (state.stage === 'char_select') {
+          endingEl.classList.add('hidden');
+          eventEl.classList.add('hidden');
+          actionPanel.classList.add('hidden');
+          charPanel.classList.remove('hidden');
+          const charGrid = document.getElementById('charSelectGrid');
+          charGrid.innerHTML = '';
+          CHARACTERS.forEach(c => {
+            const card = document.createElement('div');
+            card.className = 'action-card';
+            card.innerHTML = `
+              <div>
+                <h3>${escapeHtml(c.name)}</h3>
+                <p>${escapeHtml(c.desc)}</p>
+              </div>
+              <div class="action-cost">${escapeHtml(c.perk)}</div>
+            `;
+            const btn = document.createElement('button');
+            btn.className = 'btn-primary';
+            btn.textContent = '选择此人物开局';
+            btn.addEventListener('click', () => selectCharacter(c.id));
+            card.appendChild(btn);
+            charGrid.appendChild(card);
+          });
+          return;
+        }
+
+        charPanel.classList.add('hidden');
+
+        if (state.gameOver && state.ending) {
+          endingEl.classList.remove('hidden');
+          document.getElementById('endingTitle').textContent = state.ending.title;
+          document.getElementById('endingDesc').textContent = state.ending.desc;
+          eventEl.classList.add('hidden');
+          actionPanel.classList.add('hidden');
+        } else if (state.pendingEvent) {
+          endingEl.classList.add('hidden');
+          actionPanel.classList.add('hidden');
+          const ev = RANDOM_EVENTS.find(e => e.id === state.pendingEvent);
+          if (ev) {
+            eventEl.classList.remove('hidden');
+            document.getElementById('eventTitle').textContent = ev.title;
+            document.getElementById('eventDesc').textContent = ev.desc;
+            const choicesEl = document.getElementById('eventChoices');
+            choicesEl.innerHTML = '';
+            ev.choices.forEach((c) => {
+              const btn = document.createElement('button');
+              btn.textContent = c.label;
+              btn.disabled = !c.can();
+              btn.addEventListener('click', () => {
+                c.run();
+                state.pendingEvent = null;
+                saveLocal();
+                render();
+              });
+              choicesEl.appendChild(btn);
+            });
+          } else {
+            state.pendingEvent = null;
+            actionPanel.classList.remove('hidden');
+          }
+        } else {
+          endingEl.classList.add('hidden');
+          eventEl.classList.add('hidden');
+          actionPanel.classList.remove('hidden');
+        }
+
+        // Dynamic Tabs for Prep vs Survival
+        const tabDefs = state.stage === 'prep' ? PREP_TABS : SURVIVAL_TABS;
+        if (!tabDefs.some(t => t.id === state.activeTab)) {
+          state.activeTab = tabDefs[0].id;
+        }
+        const tabsEl = document.getElementById('actionTabs');
+        tabsEl.innerHTML = '';
+        tabDefs.forEach(t => {
+          const tBtn = document.createElement('button');
+          tBtn.className = `tab-btn${t.id === state.activeTab ? ' active' : ''}`;
+          tBtn.textContent = t.label;
+          tBtn.addEventListener('click', () => {
+            state.activeTab = t.id;
+            saveLocal();
+            render();
+          });
+          tabsEl.appendChild(tBtn);
+        });
+
+        // Action cards
+        let list = [];
+        if (state.stage === 'prep') {
+          list = (PREP_ACTIONS[state.activeTab] || []).map(a => ({
+            ...a,
+            cost: a.getCost ? a.getCost() : a.cost
+          }));
+        } else {
+          const craftDynamic = ACTIONS.craft.map(a => {
+            if (a.id === 'upgrade_shelter') {
+              return {
+                ...a,
+                title: state.shelterLevel >= 5 ? '庇护所已满级' : `加固庇护所 (Lv.${state.shelterLevel} → ${state.shelterLevel + 1})`,
+                cost: state.shelterLevel >= 5 ? '已达最高等级' : `木材 -${2 + state.shelterLevel}, 废金属 -${1 + state.shelterLevel}`
+              };
+            }
+            if (a.id === 'upgrade_coat') {
+              return {
+                ...a,
+                title: state.coatLevel >= 5 ? '防寒服已满级' : `缝制防寒服 (Lv.${state.coatLevel} → ${state.coatLevel + 1})`,
+                cost: state.coatLevel >= 5 ? '已达最高等级' : `布料 -${1 + state.coatLevel}`
+              };
+            }
+            return a;
+          });
+          list = state.activeTab === 'craft' ? craftDynamic : ACTIONS[state.activeTab] || [];
+        }
+
+        const gridEl = document.getElementById('actionGrid');
+        gridEl.innerHTML = '';
+        list.forEach(act => {
+          const card = document.createElement('div');
+          card.className = 'action-card';
+          const disabled = state.gameOver || !act.can();
+          card.innerHTML = `
+            <div>
+              <h3>${escapeHtml(act.title)}</h3>
+              <p>${escapeHtml(act.desc)}</p>
+            </div>
+            <div class="action-cost">${escapeHtml(act.cost)}</div>
+          `;
+          const btn = document.createElement('button');
+          btn.textContent = state.stage === 'prep' ? (act.id === 'prep_finish_early' ? '迎战寒冬' : '购买 / 执行') : '执行';
+          btn.className = (state.activeTab === 'camp' && (act.id === 'add_wood' || act.id === 'add_coal')) || act.id === 'prep_finish_early' ? 'btn-primary' : '';
+          btn.disabled = disabled;
+          btn.addEventListener('click', () => {
+            if (state.gameOver || !act.can()) return;
+            act.run();
+            if (state.stage === 'survival') {
+              checkEndings();
+            }
+            saveLocal();
+            render();
+          });
+          card.appendChild(btn);
+          gridEl.appendChild(card);
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // TXT Save Serialization
+      function buildTxtSaveContent() {
+        const phase = getCurrentPhase();
+        const progressLine = state.stage === 'prep'
+          ? `生存进度: 寒冬前采购阶段 (距极寒 ${state.prepHoursLeft} 小时) | 现金 ¥${state.cash}`
+          : `生存进度: 第 ${state.day} 天 (${phase.name}) | 生命 ${state.hp} | 体温 ${state.warmth} | 饱食 ${state.hunger}`;
+        const summary = [
+          '=== 《凛冬余烬》末日寒冬生存存档 ===',
+          `导出时间: ${new Date().toLocaleString('zh-CN')}`,
+          progressLine,
+          `无线电进度: ${state.radioProgress}%`,
+          '提示: 请勿修改下方标记区域内的文本，以免存档校验失败。',
+          '',
+          SAVE_HEADER,
+          JSON.stringify(state),
+          SAVE_FOOTER
+        ].join('\n');
+        return summary;
+      }
+
+      function parseTxtSaveContent(rawText) {
+        const text = String(rawText || '').trim();
+        const startIdx = text.indexOf(SAVE_HEADER);
+        const endIdx = text.indexOf(SAVE_FOOTER);
+        let jsonStr = text;
+        if (startIdx !== -1 && endIdx !== -1 && endIdx > startIdx) {
+          jsonStr = text.slice(startIdx + SAVE_HEADER.length, endIdx).trim();
+        }
+        const parsed = JSON.parse(jsonStr);
+        if (!validateState(parsed)) {
+          throw new Error('存档数据结构不完整');
+        }
+        return parsed;
+      }
+
+      function downloadTxtSave() {
+        const content = buildTxtSaveContent();
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = state.stage === 'prep'
+          ? `凛冬余烬_寒冬前${state.prepHoursLeft}小时存档.txt`
+          : `凛冬余烬_第${state.day}天存档.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('已生成并下载 TXT 存档文件');
+      }
+
+      // Modal Controls
+      const ioModal = document.getElementById('ioModal');
+      const ioTextarea = document.getElementById('ioTextarea');
+      const confirmModal = document.getElementById('confirmModal');
+      const txtFileInput = document.getElementById('txtFileInput');
+
+      document.getElementById('btnExportTxt').addEventListener('click', () => {
+        ioTextarea.value = buildTxtSaveContent();
+        document.getElementById('ioModalTitle').textContent = '导出 TXT 存档';
+        document.getElementById('ioModalDesc').textContent = '已尝试自动下载 .txt 文件；你也可以复制下方纯文本内容保存。';
+        document.getElementById('btnConfirmImport').classList.add('hidden');
+        document.getElementById('btnChooseTxtFile').classList.add('hidden');
+        document.getElementById('btnCopySaveText').classList.remove('hidden');
+        ioModal.classList.add('open');
+        downloadTxtSave();
+      });
+
+      document.getElementById('btnImportTxt').addEventListener('click', () => {
+        ioTextarea.value = '';
+        document.getElementById('ioModalTitle').textContent = '导入 TXT 存档';
+        document.getElementById('ioModalDesc').textContent = '选择本地 .txt 存档文件，或直接将存档文本粘贴到下方文本框中导入。';
+        document.getElementById('btnConfirmImport').classList.remove('hidden');
+        document.getElementById('btnChooseTxtFile').classList.remove('hidden');
+        document.getElementById('btnCopySaveText').classList.add('hidden');
+        ioModal.classList.add('open');
+      });
+
+      document.getElementById('btnChooseTxtFile').addEventListener('click', () => {
+        txtFileInput.value = '';
+        txtFileInput.click();
+      });
+
+      txtFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          ioTextarea.value = String(reader.result || '');
+          showToast(`已读取文件：${file.name}，请点击“确认导入”`);
+        };
+        reader.onerror = () => {
+          showToast('读取 TXT 文件失败');
+        };
+        reader.readAsText(file, 'utf-8');
+      });
+
+      document.getElementById('btnConfirmImport').addEventListener('click', () => {
+        try {
+          const imported = parseTxtSaveContent(ioTextarea.value);
+          state = imported;
+          addLog('已成功从 TXT 存档恢复生存进度。', 'story');
+          saveLocal();
+          render();
+          ioModal.classList.remove('open');
+          showToast('TXT 存档导入成功！');
+        } catch (err) {
+          showToast('导入失败：无效的 TXT 存档格式');
+        }
+      });
+
+      document.getElementById('btnCopySaveText').addEventListener('click', () => {
+        const text = ioTextarea.value;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast('存档文本已复制到剪贴板');
+          }).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        ioTextarea.select();
+        try {
+          document.execCommand('copy');
+          showToast('存档文本已复制到剪贴板');
+        } catch (e) {
+          showToast('请手动全选复制文本框内容');
+        }
+      }
+
+      document.getElementById('btnCloseIoModal').addEventListener('click', () => {
+        ioModal.classList.remove('open');
+      });
+
+      // Reset / New Game
+      document.getElementById('btnNewGame').addEventListener('click', () => {
+        confirmModal.classList.add('open');
+      });
+      document.getElementById('btnCancelReset').addEventListener('click', () => {
+        confirmModal.classList.remove('open');
+      });
+      document.getElementById('btnConfirmReset').addEventListener('click', () => {
+        state = createInitialState();
+        saveLocal();
+        render();
+        confirmModal.classList.remove('open');
+        showToast('已开启新的生存轮回');
+      });
+
+      document.getElementById('btnRestartAfterEnd').addEventListener('click', () => {
+        state = createInitialState();
+        saveLocal();
+        render();
+      });
+
+      // Sound Toggle
+      document.getElementById('btnSoundToggle').addEventListener('click', (e) => {
+        soundEnabled = !soundEnabled;
+        e.currentTarget.textContent = `音效: ${soundEnabled ? '开' : '关'}`;
+        if (soundEnabled) playTone(440, 0.1, 'sine', 0.04);
+      });
+
+      // Tabs are bound dynamically in render()
+
+      // Init
+      window.onload = function () {
+        const loaded = loadLocal();
+        if (loaded) {
+          showToast(`欢迎回来，已恢复第 ${state.day} 天的本地进度`);
+        } else {
+          saveLocal();
+        }
+        render();
+      };
+    })();
+  </script>
+</body>
+</html>
